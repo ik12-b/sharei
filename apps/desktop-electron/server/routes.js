@@ -49,16 +49,16 @@ async function listUploadsFromFileStore(storageDir) {
 function addRoutes(app, { projectRoot, storageDir, pin, baseUrl, downloadSecret }) {
   // Static UI (no PIN required just to load; API endpoints require PIN).
   app.get("/", async (req, res) => {
-    res.sendFile(path.join(projectRoot, "renderer", "index.html"));
+    res.sendFile(path.join(projectRoot, "index.html"));
   });
   app.get("/bundle.js", async (req, res) => {
-    res.sendFile(path.join(projectRoot, "renderer", "bundle.js"));
+    res.sendFile(path.join(projectRoot, "bundle.js"));
   });
   app.get("/bundle.js.map", async (req, res) => {
-    res.sendFile(path.join(projectRoot, "renderer", "bundle.js.map"));
+    res.sendFile(path.join(projectRoot, "bundle.js.map"));
   });
   app.get("/style.css", async (req, res) => {
-    res.sendFile(path.join(projectRoot, "renderer", "style.css"));
+    res.sendFile(path.join(projectRoot, "style.css"));
   });
 
   // Provide runtime info (PIN + tus endpoint + baseUrl) for desktop UI only.

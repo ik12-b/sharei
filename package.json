@@ -1,53 +1,20 @@
 {
-  "name": "file-share-hotspot",
+  "name": "file-share-hotspot-monorepo",
   "version": "1.0.0",
-  "description": "Transfer file desktop <-> mobile lewat hotspot Wi-Fi (resumable via TUS).",
-  "main": "electron/main.js",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "build:client": "node scripts/build-client.js",
-    "dev": "npm run build:client && electron .",
-    "pack": "npm run build:client && electron-builder --win",
-    "start": "npm run build:client && electron ."
-  },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "type": "commonjs",
-  "dependencies": {
-    "@tus/file-store": "^2.0.0",
-    "@tus/server": "^2.3.0",
-    "@uppy/core": "^5.2.0",
-    "@uppy/tus": "^5.1.1",
-    "archiver": "^7.0.1",
-    "cors": "^2.8.6",
-    "express": "^5.2.1",
-    "qrcode": "^1.5.4",
-    "tus-js-client": "^4.3.1"
+    "dev": "npm run build:client && npm run start --workspace=@sharei/desktop-electron",
+    "build:client": "npm run build --workspace=@sharei/ui-assets",
+    "build:win": "npm run build:win --workspace=@sharei/desktop-electron",
+    "cap:sync": "npm run build:client && npm run sync -w @sharei/mobile-android",
+    "android:sync": "npm run cap:sync",
+    "android:open": "npm run open --workspace=@sharei/mobile-android"
   },
   "devDependencies": {
-    "electron": "^41.0.4",
-    "electron-builder": "^26.8.1",
-    "esbuild": "^0.27.4"
-  },
-  "build": {
-    "appId": "local.fileshare.hotspot",
-    "productName": "FileShareHotspot",
-    "directories": {
-      "output": "dist"
-    },
-    "files": [
-      "electron/**",
-      "server/**",
-      "renderer/**",
-      "scripts/**",
-      "package.json"
-    ],
-    "asar": true,
-    "win": {
-      "target": [
-        "nsis"
-      ]
-    }
+    "@capacitor/cli": "^8.3.0"
   }
 }

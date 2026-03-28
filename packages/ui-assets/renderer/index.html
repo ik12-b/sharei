@@ -12,6 +12,21 @@
       <div class="muted" id="status">Loading…</div>
     </header>
 
+    <section id="nearbyDevices" class="card" style="display:none; border: 1px solid #3b82f6;">
+      <h2 style="font-size: 1.1em; color: #3b82f6;">Nearby Devices</h2>
+      <p class="muted" style="margin-bottom: 10px;">The app found these local hosts:</p>
+      <div id="nearbyList" class="list"></div>
+    </section>
+
+    <section id="mobileSettings" class="card" style="display:none; border: 1px solid #4ade80;">
+      <h2 style="font-size: 1.1em; color: #4ade80;">Android: Connect to PC</h2>
+      <p class="muted" style="margin-bottom: 10px;">Enter the URL shown on your Desktop app:</p>
+      <div class="row" style="display: flex; gap: 8px;">
+        <input type="text" id="serverUrlInput" placeholder="http://192.168.1.5:4545" style="flex: 1;" />
+        <button id="saveServerUrl">Connect</button>
+      </div>
+    </section>
+
     <section class="card">
       <h2>Connect</h2>
       <div class="row">

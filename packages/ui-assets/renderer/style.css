@@ -111,3 +111,20 @@ img#qr {
   margin-top: 2px;
 }
 
+#nearbyList .item {
+  border-color: #3b82f633;
+  background: #1e293b;
+}
+
+#nearbyList button {
+  background: #3b82f6;
+  border: none;
+  font-weight: 600;
+  padding: 8px 14px;
+}
+
+#nearbyList button:hover {
+  background: #2563eb;
+}
+
+

@@ -9,7 +9,8 @@ function createTusServer({ tusPath, storageDir, pin }) {
     path: tusPath,
     datastore,
     async onIncomingRequest(req) {
-      // Enforce the same PIN for all tus requests (POST/PATCH/HEAD/OPTIONS).
+      if (req.method === "OPTIONS") return;
+      // Enforce the same PIN for all other tus requests (POST/PATCH/HEAD).
       const got = req.headers["x-share-pin"];
       if (!got) throw { status_code: 401, body: "PIN_REQUIRED" };
       if (got !== pin) throw { status_code: 403, body: "PIN_INVALID" };

@@ -1,0 +1,56 @@
+{
+  "name": "@sharei/desktop-electron",
+  "version": "1.0.0",
+  "private": true,
+  "description": "File Sharing Desktop Host",
+  "author": "ik12-b",
+  "main": "electron/main.js",
+  "dependencies": {
+    "@tus/file-store": "^2.0.0",
+    "@tus/server": "^2.3.0",
+    "archiver": "^7.0.1",
+    "compression": "^1.7.5",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "multicast-dns": "^7.2.5",
+    "qrcode": "^1.5.4"
+  },
+  "devDependencies": {
+    "electron": "41.0.4",
+    "electron-builder": "^26.8.1"
+  },
+  "scripts": {
+    "start": "electron .",
+    "build:win": "electron-builder --win"
+  },
+  "build": {
+    "appId": "local.fileshare.hotspot",
+    "productName": "FileShareHotspot",
+    "electronVersion": "41.0.4",
+    "npmRebuild": false,
+    "nodeGypRebuild": false,
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "server/**/*",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../../packages/ui-assets/renderer",
+        "to": "renderer",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}
