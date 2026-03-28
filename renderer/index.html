@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>File Share (Hotspot)</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>File Share</h1>
+      <div class="muted" id="status">Loading…</div>
+    </header>
+
+    <section class="card">
+      <h2>Connect</h2>
+      <div class="row">
+        <div>
+          <div class="label">URL</div>
+          <div class="mono" id="baseUrl">—</div>
+        </div>
+        <div>
+          <div class="label">PIN</div>
+          <div class="mono big" id="pin">—</div>
+        </div>
+      </div>
+      <div class="muted" id="pinNote">PIN hanya tampil di desktop app.</div>
+      <div class="row">
+        <div>
+          <div class="label">QR</div>
+          <img id="qr" alt="QR" />
+        </div>
+      </div>
+      <p class="muted">
+        On Android, connect to the same hotspot Wi‑Fi, then open the URL (or scan QR). Uploads are resumable.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Upload</h2>
+      <div class="row">
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="Enter PIN" />
+        <button id="savePin">Save PIN</button>
+        <button id="pickFiles">Pick Files</button>
+        <button id="pickFolder" style="display:none;">Pick Folder (zip)</button>
+      </div>
+      <div class="muted" id="uploadHint">Pick files to upload to this desktop.</div>
+      <div id="uploadList" class="list"></div>
+    </section>
+
+    <section class="card">
+      <h2>Files On Desktop</h2>
+      <div class="row">
+        <button id="refresh">Refresh</button>
+      </div>
+      <div id="files" class="list"></div>
+    </section>
+
+    <script src="/bundle.js"></script>
+  </body>
+</html>
+
