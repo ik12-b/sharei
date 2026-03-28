@@ -1,0 +1,8 @@
+{
+  "appId": "local.fileshare.hotspot",
+  "appName": "FileShareHotspot",
+  "webDir": "../../packages/ui-assets/renderer",
+  "server": {
+    "androidScheme": "https"
+  }
+}

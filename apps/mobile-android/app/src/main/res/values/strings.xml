@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">FileShareHotspot</string>
+    <string name="title_activity_main">FileShareHotspot</string>
+    <string name="package_name">local.fileshare.hotspot</string>
+    <string name="custom_url_scheme">local.fileshare.hotspot</string>
+</resources>

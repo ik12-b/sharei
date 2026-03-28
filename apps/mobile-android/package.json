@@ -1,0 +1,17 @@
+{
+  "name": "@sharei/mobile-android",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "^8.3.0",
+    "@capacitor/core": "^8.3.0",
+    "capacitor-zeroconf": "^4.0.0"
+  },
+  "scripts": {
+    "sync": "npx cap sync",
+    "open": "npx cap open android",
+    "cap:sync": "npm run sync",
+    "cap:open": "npm run open",
+    "cap:snyc": "npm run sync"
+  }
+}
